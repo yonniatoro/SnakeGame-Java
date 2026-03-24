@@ -25,7 +25,7 @@ public class GamePanel extends JPanel implements ActionListener {
     private final int gridHeight = 20;
 
     private InfoPanel infoPanel;
-    private Score score;
+    private ScoreBoard scoreBoard; // EN: central score tracker and display / ES: rastreador y visualizador central del puntaje
 
     private int lives = 3;
     private int currentDelay = 140; // velocidad en ms
@@ -33,10 +33,10 @@ public class GamePanel extends JPanel implements ActionListener {
 
     private int foodCounter = 0; // contador de comidas generadas
 
-    // Constructor: recibe InfoPanel y Score, configura teclado y arranca juego
-    public GamePanel(InfoPanel infoPanel, Score score) {
+    // Constructor: recibe InfoPanel (con ScoreBoard integrado), configura teclado y arranca juego
+    public GamePanel(InfoPanel infoPanel) {
         this.infoPanel = infoPanel;
-        this.score = score;
+        this.scoreBoard = infoPanel.getScoreBoard();
 
         setFocusable(true);
         addKeyListener(new InputController(this));
@@ -51,7 +51,7 @@ public class GamePanel extends JPanel implements ActionListener {
         }
 
         lives = 3;
-        score.reset(0);
+        scoreBoard.reset(); // EN: reset score at the start of every new game / ES: reinicia el puntaje al iniciar cada nueva partida
         foodCounter = 0;
 
         String[] options = {"Serpiente", "Dragón", "Gusano"};
@@ -93,8 +93,7 @@ public class GamePanel extends JPanel implements ActionListener {
         food = new Food(gridWidth, gridHeight, isDragonMode, foodCounter, snake.getSegments());
 
         infoPanel.updateLives(lives);
-        infoPanel.updateScore(score.getPoints());
-        infoPanel.updateHighScore(score.getHighScore(snake));
+        scoreBoard.refresh(snake); // EN: refresh score display for the current round / ES: actualiza la visualización del puntaje para la ronda actual
 
         timer = new Timer(currentDelay, this);
         timer.start();
@@ -151,24 +150,21 @@ public class GamePanel extends JPanel implements ActionListener {
             // Crecimiento y puntaje según modalidad
             if (snake instanceof BasicSnake) {
                 snake.grow(2);
-                score.addPoints(10, snake);
+                scoreBoard.addPoints(10, snake); // EN: award 10 pts for basic mode / ES: otorga 10 puntos en modo básico
 
             } else if (snake instanceof DragonSnake) {
                 if (food.getState() == FoodState.ROSTIZADO) {
                     snake.grow(4);
-                    score.addPoints(25, snake);
+                    scoreBoard.addPoints(25, snake); // EN: award 25 pts for roasted food / ES: otorga 25 puntos por comida rostizada
                 } else {
                     snake.grow(3);
-                    score.addPoints(10, snake);
+                    scoreBoard.addPoints(10, snake); // EN: award 10 pts for normal food / ES: otorga 10 puntos por comida normal
                 }
 
             } else if (snake instanceof WormSnake) {
                 snake.grow(1);
-                score.addPoints(10, snake);
+                scoreBoard.addPoints(10, snake); // EN: award 10 pts for worm mode / ES: otorga 10 puntos en modo gusano
             }
-
-            infoPanel.updateScore(score.getPoints());
-            infoPanel.updateHighScore(score.getHighScore(snake));
         }
 
         repaint();

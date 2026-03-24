@@ -6,53 +6,61 @@ import java.awt.*;
 /**
  * InfoPanel
  * ---------
- * Panel de información que muestra:
- * - Vidas restantes
- * - Puntaje actual
- * - Puntaje máximo (individual por modalidad)
+ * EN: Information bar shown at the top of the game window.
+ *     Displays remaining lives and embeds the ScoreBoard component
+ *     for score tracking and display.
+ *
+ * ES: Barra de información que se muestra en la parte superior de la ventana del juego.
+ *     Muestra las vidas restantes e incorpora el componente ScoreBoard
+ *     para el seguimiento y la visualización del puntaje.
  */
 public class InfoPanel extends JPanel {
 
-    private JLabel livesLabel;
-    private JLabel scoreLabel;
-    private JLabel highScoreLabel;
+    // EN: Label showing the player's remaining lives.
+    // ES: Etiqueta que muestra las vidas restantes del jugador.
+    private final JLabel livesLabel;
 
-    public InfoPanel() {
+    // EN: ScoreBoard component responsible for score display.
+    // ES: Componente ScoreBoard responsable de mostrar el puntaje.
+    private final ScoreBoard scoreBoard;
+
+    /**
+     * EN: Constructor – builds the panel with a lives label and the given ScoreBoard.
+     * ES: Constructor – construye el panel con una etiqueta de vidas y el ScoreBoard dado.
+     *
+     * @param scoreBoard EN: the ScoreBoard component to embed /
+     *                   ES: el componente ScoreBoard a incorporar
+     */
+    public InfoPanel(ScoreBoard scoreBoard) {
+        this.scoreBoard = scoreBoard;
+
         setLayout(new FlowLayout(FlowLayout.LEFT));
         setBackground(Color.LIGHT_GRAY);
 
         livesLabel = new JLabel("Vidas: 3   ");
-        scoreLabel = new JLabel("Puntaje: 0   ");
-        highScoreLabel = new JLabel("Puntuación Máxima: 0");
-
         livesLabel.setFont(new Font("Georgia", Font.BOLD, 16));
-        scoreLabel.setFont(new Font("Georgia", Font.BOLD, 16));
-        highScoreLabel.setFont(new Font("Georgia", Font.BOLD, 16));
 
         add(livesLabel);
-        add(scoreLabel);
-        add(highScoreLabel);
+        add(scoreBoard);
     }
 
     /**
-     * Actualiza las vidas mostradas en el panel.
+     * EN: Updates the lives label shown in the panel.
+     * ES: Actualiza la etiqueta de vidas mostrada en el panel.
+     *
+     * @param lives EN: remaining lives / ES: vidas restantes
      */
     public void updateLives(int lives) {
-        livesLabel.setText("Vidas: " + lives);
+        livesLabel.setText("Vidas: " + lives + "   ");
     }
 
     /**
-     * Actualiza el puntaje actual mostrado en el panel.
+     * EN: Returns the embedded ScoreBoard so callers can update it directly.
+     * ES: Retorna el ScoreBoard integrado para que los llamadores puedan actualizarlo directamente.
+     *
+     * @return EN: the ScoreBoard component / ES: el componente ScoreBoard
      */
-    public void updateScore(int points) {
-        scoreLabel.setText("Puntaje: " + points);
-    }
-
-    /**
-     * Actualiza el puntaje máximo mostrado en el panel.
-     * Este valor depende de la modalidad actual (Basic, Dragon, Worm).
-     */
-    public void updateHighScore(int highScore) {
-        highScoreLabel.setText("Puntuación Máxima: " + highScore);
+    public ScoreBoard getScoreBoard() {
+        return scoreBoard;
     }
 }
